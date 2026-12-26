@@ -7,7 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with: {dotnet-version: 8.0.x}
-      - run: dotnet publish windows -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o out
+     - run: dotnet publish NozyMic-v2-source/windows -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o out
       - run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" windows\setup.iss'
       - name: Test install and startup
         run: |
